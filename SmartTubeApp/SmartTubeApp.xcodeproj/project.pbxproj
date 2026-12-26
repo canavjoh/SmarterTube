@@ -72,7 +72,7 @@
 		AA1700000000000000002002 /* WrongVideoRegressionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1700000000000000002001 /* WrongVideoRegressionUITests.swift */; };
 		AA1800000000000000002002 /* StreamMethodProbeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1800000000000000002001 /* StreamMethodProbeUITests.swift */; };
 		AB01CD23EF456789AB01CD23 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB01CD23EF456789AB01CD24 /* AppDelegate.swift */; };
-		AP000000000000000000001B /* AirPlayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AP000000000000000000001A /* AirPlayUITests.swift */; };
+		'AP000000000000000000001B' = {isa = PBXBuildFile; fileRef = AP000000000000000000001A; };
 		B0C1D2E3F4A5B6C7D8E9F0A1 /* ShortsNavigationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0C1D2E3F4A5B6C7D8E9F0 /* ShortsNavigationUITests.swift */; };
 		B4C8D3E4F5A6B7C8D9E0F1A2 /* PlayerAndMiniPlayerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B7C2D4E5F6A7B8C9D0E1F2 /* PlayerAndMiniPlayerUITests.swift */; };
 		B8C9D0E1F2A3B4C5D6E7F8A9 /* HomeShortsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* HomeShortsUITests.swift */; };
@@ -92,21 +92,20 @@
 		E7F8A9B0C1D2E3F4A5B6C7D8 /* LibraryUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8A9B0C1D2E3F4A5B6C7D8E9 /* LibraryUITests.swift */; };
 		F1A2B3C4D5E6F7A8B9C0D1E2 /* HomeShortsRowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2F3A4B5C6D7E8F9A0B1C2D3 /* HomeShortsRowUITests.swift */; };
 		F1CDC40190BFE18C52E5AD1B /* SmartTubeIOSCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D96747315A9E066D09F1F4E /* SmartTubeIOSCore */; };
-		FB01000000000000000000A1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FA01000000000000000000A1 /* GoogleService-Info.plist */; };
-		MAC000000000000000001A2 /* MacVideoPlaybackBenchmarkUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = MAC000000000000000001A1 /* MacVideoPlaybackBenchmarkUITests.swift */; };
-		MAC000000000000000002A2 /* MacWKHLSReplayRegressionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = MAC000000000000000002A1 /* MacWKHLSReplayRegressionUITests.swift */; };
-		MAC000000000000000003A2 /* TOSPlayerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = MAC000000000000000003A1 /* TOSPlayerUITests.swift */; };
-		RS000000000000000000001B /* RSSFeedsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = RS000000000000000000001A /* RSSFeedsUITests.swift */; };
-		SE000000000000000000001B /* ShareExtensionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SE000000000000000000001A /* ShareExtensionUITests.swift */; };
-		SE000000000000000000002B /* ShareExtensionE2EUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SE000000000000000000002A /* ShareExtensionE2EUITests.swift */; };
-		SP0000000000000000001A2 /* ShortsEmbedPauseControlsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SP0000000000000000001A1 /* ShortsEmbedPauseControlsUITests.swift */; };
-		SS0000000000000000001A2 /* ShortsEmbedSrcSwapSpikeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS0000000000000000001A1 /* ShortsEmbedSrcSwapSpikeUITests.swift */; };
-		SX0000000000000000001A2 /* ShortsEmbedPlayerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SX0000000000000000001A1 /* ShortsEmbedPlayerUITests.swift */; };
-		SX0000000000000000001B2 /* ShortsVisualPlaybackUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SX0000000000000000001B1 /* ShortsVisualPlaybackUITests.swift */; };
-		TI0000000000000000001A2 /* TOSPlayerIOSUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TI0000000000000000001A1 /* TOSPlayerIOSUITests.swift */; };
-		TV00000000000000000000B02 /* TVVideoPlaybackBenchmarkUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TV00000000000000000000B01 /* TVVideoPlaybackBenchmarkUITests.swift */; };
-		TV00000000000000000000R02 /* TVWKHLSReplayRegressionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TV00000000000000000000R01 /* TVWKHLSReplayRegressionUITests.swift */; };
-		TW0000000000000000001A2 /* TOSPlayerSwipeNavigationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TW0000000000000000001A1 /* TOSPlayerSwipeNavigationUITests.swift */; };
+		'MAC000000000000000001A2' = {isa = PBXBuildFile; fileRef = MAC000000000000000001A1; };
+		'MAC000000000000000002A2' = {isa = PBXBuildFile; fileRef = MAC000000000000000002A1; };
+		'MAC000000000000000003A2' = {isa = PBXBuildFile; fileRef = MAC000000000000000003A1; };
+		'RS000000000000000000001B' = {isa = PBXBuildFile; fileRef = RS000000000000000000001A; };
+		'SE000000000000000000001B' = {isa = PBXBuildFile; fileRef = SE000000000000000000001A; };
+		'SE000000000000000000002B' = {isa = PBXBuildFile; fileRef = SE000000000000000000002A; };
+		'SP0000000000000000001A2' = {isa = PBXBuildFile; fileRef = SP0000000000000000001A1; };
+		'SS0000000000000000001A2' = {isa = PBXBuildFile; fileRef = SS0000000000000000001A1; };
+		'SX0000000000000000001A2' = {isa = PBXBuildFile; fileRef = SX0000000000000000001A1; };
+		'SX0000000000000000001B2' = {isa = PBXBuildFile; fileRef = SX0000000000000000001B1; };
+		'TI0000000000000000001A2' = {isa = PBXBuildFile; fileRef = TI0000000000000000001A1; };
+		'TV00000000000000000000B02' = {isa = PBXBuildFile; fileRef = TV00000000000000000000B01; };
+		'TV00000000000000000000R02' = {isa = PBXBuildFile; fileRef = TV00000000000000000000R01; };
+		'TW0000000000000000001A2' = {isa = PBXBuildFile; fileRef = TW0000000000000000001A1; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -242,7 +241,7 @@
 		AA1800000000000000002001 /* StreamMethodProbeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamMethodProbeUITests.swift; sourceTree = "<group>"; };
 		AB01CD23EF456789AB01CD24 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AE55B486AFD7F51FEF1874FF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AP000000000000000000001A /* AirPlayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayUITests.swift; sourceTree = "<group>"; };
+		'AP000000000000000000001A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayUITests.swift; sourceTree = "<group>"; };
 		B2C3D4E5F6A7B8C9D0E1F2A3 /* PlayerNavigationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerNavigationUITests.swift; sourceTree = "<group>"; };
 		B7482B081D440A26079AA9BC /* SmartTubeIOS */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SmartTubeIOS; path = ../SmartTubeIOS; sourceTree = SOURCE_ROOT; };
 		C3E4F5A6B7C8D9E0F1A2B3C4 /* SubscriptionsPlaybackUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionsPlaybackUITests.swift; sourceTree = "<group>"; };
@@ -255,25 +254,24 @@
 		E2F3A4B5C6D7E8F9A0B1C2D3 /* HomeShortsRowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeShortsRowUITests.swift; sourceTree = "<group>"; };
 		F4A5B6C7D8E9F0A1B2C3D4E5 /* CategoryChipHTTP400UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryChipHTTP400UITests.swift; sourceTree = "<group>"; };
 		F8A9B0C1D2E3F4A5B6C7D8E9 /* LibraryUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryUITests.swift; sourceTree = "<group>"; };
-		FA01000000000000000000A1 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		MAC000000000000000001A1 /* MacVideoPlaybackBenchmarkUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
-		MAC000000000000000002A1 /* MacWKHLSReplayRegressionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
-		MAC000000000000000003A1 /* TOSPlayerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerUITests.swift; sourceTree = "<group>"; };
-		RS000000000000000000001A /* RSSFeedsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RSSFeedsUITests.swift; sourceTree = "<group>"; };
-		SE000000000000000000001A /* ShareExtensionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionUITests.swift; sourceTree = "<group>"; };
-		SE000000000000000000002A /* ShareExtensionE2EUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionE2EUITests.swift; sourceTree = "<group>"; };
-		SP0000000000000000001A1 /* ShortsEmbedPauseControlsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPauseControlsUITests.swift; sourceTree = "<group>"; };
-		SS0000000000000000001A1 /* ShortsEmbedSrcSwapSpikeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedSrcSwapSpikeUITests.swift; sourceTree = "<group>"; };
-		SX0000000000000000001A1 /* ShortsEmbedPlayerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPlayerUITests.swift; sourceTree = "<group>"; };
-		SX0000000000000000001B1 /* ShortsVisualPlaybackUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsVisualPlaybackUITests.swift; sourceTree = "<group>"; };
-		TI0000000000000000001A1 /* TOSPlayerIOSUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerIOSUITests.swift; sourceTree = "<group>"; };
-		TV00000000000000000000B01 /* TVVideoPlaybackBenchmarkUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
-		TV00000000000000000000R01 /* TVWKHLSReplayRegressionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
-		TW0000000000000000001A1 /* TOSPlayerSwipeNavigationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerSwipeNavigationUITests.swift; sourceTree = "<group>"; };
+		'MAC000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
+		'MAC000000000000000002A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
+		'MAC000000000000000003A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerUITests.swift; sourceTree = "<group>"; };
+		'RS000000000000000000001A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RSSFeedsUITests.swift; sourceTree = "<group>"; };
+		'SE000000000000000000001A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionUITests.swift; sourceTree = "<group>"; };
+		'SE000000000000000000002A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionE2EUITests.swift; sourceTree = "<group>"; };
+		'SP0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPauseControlsUITests.swift; sourceTree = "<group>"; };
+		'SS0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedSrcSwapSpikeUITests.swift; sourceTree = "<group>"; };
+		'SX0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPlayerUITests.swift; sourceTree = "<group>"; };
+		'SX0000000000000000001B1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsVisualPlaybackUITests.swift; sourceTree = "<group>"; };
+		'TI0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerIOSUITests.swift; sourceTree = "<group>"; };
+		'TV00000000000000000000B01' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
+		'TV00000000000000000000R01' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
+		'TW0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerSwipeNavigationUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		67A5E80C2FB3932400C53D61 /* Exceptions for "SafariExtension" folder in "SafariExtension" target */ = {
+		67A5E80C2FB3932400C53D61 = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -283,21 +281,8 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		67A5E7F42FB3932400C53D61 /* SafariExtension */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				67A5E80C2FB3932400C53D61 /* Exceptions for "SafariExtension" folder in "SafariExtension" target */,
-			);
-			path = SafariExtension;
-			sourceTree = "<group>";
-		};
-		67E6B67C2F9535CD00CD372F /* Smart Tube */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = "Smart Tube";
-			sourceTree = "<group>";
-		};
+		67A5E7F42FB3932400C53D61 /* SafariExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (67A5E80C2FB3932400C53D61, ); path = SafariExtension; sourceTree = "<group>"; };
+		67E6B67C2F9535CD00CD372F /* Smart Tube */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (); path = "Smart Tube"; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -391,15 +376,15 @@
 				AA11000000000000000022A1 /* PlayerMoreMenuDuplicationUITests.swift */,
 				AA11000000000000000023A1 /* NextVideoPrefetchUITests.swift */,
 				AA11000000000000000024A1 /* VideoPlaybackBenchmarkUITests.swift */,
-				MAC000000000000000001A1 /* MacVideoPlaybackBenchmarkUITests.swift */,
-				MAC000000000000000002A1 /* MacWKHLSReplayRegressionUITests.swift */,
-				MAC000000000000000003A1 /* TOSPlayerUITests.swift */,
-				TI0000000000000000001A1 /* TOSPlayerIOSUITests.swift */,
-				TW0000000000000000001A1 /* TOSPlayerSwipeNavigationUITests.swift */,
-				SP0000000000000000001A1 /* ShortsEmbedPauseControlsUITests.swift */,
-				SS0000000000000000001A1 /* ShortsEmbedSrcSwapSpikeUITests.swift */,
-				SX0000000000000000001A1 /* ShortsEmbedPlayerUITests.swift */,
-				SX0000000000000000001B1 /* ShortsVisualPlaybackUITests.swift */,
+				MAC000000000000000001A1,
+				MAC000000000000000002A1,
+				MAC000000000000000003A1,
+				TI0000000000000000001A1,
+				TW0000000000000000001A1,
+				SP0000000000000000001A1,
+				SS0000000000000000001A1,
+				SX0000000000000000001A1,
+				SX0000000000000000001B1,
 				AA11000000000000000025A1 /* TimeToPlayBenchmarkUITests.swift */,
 				AA1100000000000000001E01 /* ScrubberUITests.swift */,
 				AA1100000000000000001F01 /* HLSResolutionUITests.swift */,
@@ -421,17 +406,17 @@
 				8937147FE98F4B8490EB7D0A /* TVShortsDownNavigationUITests.swift */,
 				A4D9C6E73B2F4180960E52FA /* TVMoreMenuNavigationUITests.swift */,
 				AA1100000000000000001801 /* TVAudioAndCaptionPickerUITests.swift */,
-				TV00000000000000000000B01 /* TVVideoPlaybackBenchmarkUITests.swift */,
-				TV00000000000000000000R01 /* TVWKHLSReplayRegressionUITests.swift */,
+				TV00000000000000000000B01,
+				TV00000000000000000000R01,
 				AA1100000000000000000EA1 /* AudioOnlyModeUITests.swift */,
 				AA1100000000000000000FA1 /* PlayerMoreMenuLayoutUITests.swift */,
 				AA1100000000000000001001 /* PlayerPickerOverlayLayoutUITests.swift */,
 				67E2B0732FAD1BBE005F70E6 /* MiniPlayerUITests.swift */,
 				67E2B0B12FADFE59005F70E6 /* PlayerDoubleTapUITests.swift */,
-				SE000000000000000000001A /* ShareExtensionUITests.swift */,
-				SE000000000000000000002A /* ShareExtensionE2EUITests.swift */,
-				AP000000000000000000001A /* AirPlayUITests.swift */,
-				RS000000000000000000001A /* RSSFeedsUITests.swift */,
+				SE000000000000000000001A,
+				SE000000000000000000002A,
+				AP000000000000000000001A,
+				RS000000000000000000001A,
 				67AEAB0E2FAF96BC00820F4D /* VideoDownloadUITests.swift */,
 				4CD3DC338DC0106A0F179BC1 /* SpinnerDismissalUITests.swift */,
 				CC4400000000000000004401 /* VideoCacheUITests.swift */,
@@ -454,7 +439,6 @@
 				AE55B486AFD7F51FEF1874FF /* Assets.xcassets */,
 				673C1D002F7F20340021583B /* Launch Screen.storyboard */,
 				AA01000000000000000000C1 /* SmartTubeApp.entitlements */,
-				FA01000000000000000000A1 /* GoogleService-Info.plist */,
 				AA01000000000000000000D1 /* PrivacyInfo.xcprivacy */,
 				CA34C2AD8A70726C11C5F852 /* Info-macOS.plist */,
 			);
@@ -573,8 +557,6 @@
 				1BB79844535C5D78AAD554A6 /* Resources */,
 				2BAA25ED5DBB8F5241B0AA13 /* Frameworks */,
 				058A178EA117F7F7EA83573C /* Embed Foundation Extensions */,
-				FFDDBB9900112233445566AA /* Copy Firebase Binary dSYMs */,
-				67F34A972FA0A6A200EA6054 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -618,7 +600,6 @@
 				67E6B6772F9535CD00CD372F /* Sources */,
 				67E6B6782F9535CD00CD372F /* Frameworks */,
 				67E6B6792F9535CD00CD372F /* Resources */,
-				674707572FB7AD00005095A5 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -702,7 +683,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0B664A7C4FCE77DC38FBE17B /* Build configuration list for PBXProject "SmartTubeApp" */;
+			buildConfigurationList = 0B664A7C4FCE77DC38FBE17B /* Build configuration list for PBXProject "SmartTube" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -727,7 +708,7 @@
 			mainGroup = 10B1F40F599FC1A0781AF6D9;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "SmartTubeIOS" */,
+				644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "../SmartTubeIOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5EF0B6AF2643BF476B25C7C0 /* Products */;
@@ -752,7 +733,6 @@
 			files = (
 				673C1D012F7F20340021583B /* Launch Screen.storyboard in Resources */,
 				494A17316084B602873D7C05 /* Assets.xcassets in Resources */,
-				FB01000000000000000000A1 /* GoogleService-Info.plist in Resources */,
 				AA01000000000000000000D2 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -787,66 +767,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		674707572FB7AD00005095A5 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(TARGET_NAME)",
-				"$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${BUILD_DIR%Build/*}SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\" -gsp \"${SRCROOT}/SmartTubeApp/GoogleService-Info.plist\"\n";
-		};
-		67F34A972FA0A6A200EA6054 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(TARGET_NAME)",
-				"$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${BUILD_DIR%Build/*}SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\" -gsp \"${SRCROOT}/SmartTubeApp/GoogleService-Info.plist\"\n";
-		};
-		FFDDBB9900112233445566AA /* Copy Firebase Binary dSYMs */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Copy Firebase Binary dSYMs";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 1;
-			shellPath = /bin/sh;
-			shellScript = "# Copy dSYMs from Firebase/Google binary XCFrameworks into the archive\n# dSYM folder so App Store Connect can process them for crash symbolication.\nARCHIVE_DSYMS_PATH=\"${DWARF_DSYM_FOLDER_PATH}\"\nSPM_SOURCES=\"${BUILD_DIR%/Build/*}/SourcePackages\"\nif [ -d \"$SPM_SOURCES\" ] && [ -n \"$ARCHIVE_DSYMS_PATH\" ]; then\n    find \"$SPM_SOURCES\" -name \"*.dSYM\" -exec cp -rfp {} \"$ARCHIVE_DSYMS_PATH/\" \\;\nfi\n";
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		1A2B3C4D5E6F1A2B3C4D5E65 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -863,8 +783,8 @@
 				BE1E910C1C5E4CFBB7475AAE /* TVShortsDownNavigationUITests.swift in Sources */,
 				CF3A820B5D1E4A9F8E2C71BD /* TVMoreMenuNavigationUITests.swift in Sources */,
 				AA1100000000000000001802 /* TVAudioAndCaptionPickerUITests.swift in Sources */,
-				TV00000000000000000000B02 /* TVVideoPlaybackBenchmarkUITests.swift in Sources */,
-				TV00000000000000000000R02 /* TVWKHLSReplayRegressionUITests.swift in Sources */,
+				TV00000000000000000000B02,
+				TV00000000000000000000R02,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -924,15 +844,15 @@
 				AA11000000000000000022A2 /* PlayerMoreMenuDuplicationUITests.swift in Sources */,
 				AA11000000000000000023A2 /* NextVideoPrefetchUITests.swift in Sources */,
 				AA11000000000000000024A2 /* VideoPlaybackBenchmarkUITests.swift in Sources */,
-				MAC000000000000000001A2 /* MacVideoPlaybackBenchmarkUITests.swift in Sources */,
-				MAC000000000000000002A2 /* MacWKHLSReplayRegressionUITests.swift in Sources */,
-				MAC000000000000000003A2 /* TOSPlayerUITests.swift in Sources */,
-				TI0000000000000000001A2 /* TOSPlayerIOSUITests.swift in Sources */,
-				TW0000000000000000001A2 /* TOSPlayerSwipeNavigationUITests.swift in Sources */,
-				SP0000000000000000001A2 /* ShortsEmbedPauseControlsUITests.swift in Sources */,
-				SS0000000000000000001A2 /* ShortsEmbedSrcSwapSpikeUITests.swift in Sources */,
-				SX0000000000000000001A2 /* ShortsEmbedPlayerUITests.swift in Sources */,
-				SX0000000000000000001B2 /* ShortsVisualPlaybackUITests.swift in Sources */,
+				MAC000000000000000001A2,
+				MAC000000000000000002A2,
+				MAC000000000000000003A2,
+				TI0000000000000000001A2,
+				TW0000000000000000001A2,
+				SP0000000000000000001A2,
+				SS0000000000000000001A2,
+				SX0000000000000000001A2,
+				SX0000000000000000001B2,
 				AA11000000000000000025A2 /* TimeToPlayBenchmarkUITests.swift in Sources */,
 				AA1100000000000000001E02 /* ScrubberUITests.swift in Sources */,
 				AA1100000000000000001F02 /* HLSResolutionUITests.swift in Sources */,
@@ -948,10 +868,10 @@
 				AA1100000000000000000EA2 /* AudioOnlyModeUITests.swift in Sources */,
 				AA1100000000000000000FA2 /* PlayerMoreMenuLayoutUITests.swift in Sources */,
 				AA1100000000000000001002 /* PlayerPickerOverlayLayoutUITests.swift in Sources */,
-				SE000000000000000000001B /* ShareExtensionUITests.swift in Sources */,
-				SE000000000000000000002B /* ShareExtensionE2EUITests.swift in Sources */,
-				AP000000000000000000001B /* AirPlayUITests.swift in Sources */,
-				RS000000000000000000001B /* RSSFeedsUITests.swift in Sources */,
+				SE000000000000000000001B,
+				SE000000000000000000002B,
+				AP000000000000000000001B,
+				RS000000000000000000001B,
 				53352CFF63CF0A5B34A1998B /* SpinnerDismissalUITests.swift in Sources */,
 				7AECD855592A4E3EA60955D6 /* FallbackVideoPlaybackUITests.swift in Sources */,
 				D6E0F5A6B7C8D9E0F1A2B3C4 /* HomeFeedAndSettingsUITests.swift in Sources */,
@@ -1026,11 +946,14 @@
 				CODE_SIGN_ENTITLEMENTS = SmartTubeApp/SmartTubeApp.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "SmartTubeApp/SmartTubeApp-macOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 5A4JA438MW;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = SmartTubeApp/Info.plist;
@@ -1049,6 +972,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.void.smarttube.app;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.canavjoh.smartertube;
 				PRODUCT_NAME = SmartTube;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -1515,11 +1439,14 @@
 				CODE_SIGN_ENTITLEMENTS = SmartTubeApp/SmartTubeApp.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "SmartTubeApp/SmartTubeApp-macOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_STYLE[sdk=macosx*]" = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 5A4JA438MW;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = SmartTubeApp/Info.plist;
@@ -1538,6 +1465,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.void.smarttube.app;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.canavjoh.smartertube;
 				PRODUCT_NAME = SmartTube;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -1612,7 +1540,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0B664A7C4FCE77DC38FBE17B /* Build configuration list for PBXProject "SmartTubeApp" */ = {
+		0B664A7C4FCE77DC38FBE17B /* Build configuration list for PBXProject "SmartTube" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4AF41A3BD9270B2E62E2D1FD /* Debug */,
@@ -1687,7 +1615,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "SmartTubeIOS" */ = {
+		644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "../SmartTubeIOS" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../SmartTubeIOS;
 		};
@@ -1696,17 +1624,17 @@
 /* Begin XCSwiftPackageProductDependency section */
 		4D96747315A9E066D09F1F4E /* SmartTubeIOSCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "SmartTubeIOS" */;
+			package = 644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "../SmartTubeIOS" */;
 			productName = SmartTubeIOSCore;
 		};
 		67E6B6862F9535CD00CD372F /* SmartTubeIOS */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "SmartTubeIOS" */;
+			package = 644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "../SmartTubeIOS" */;
 			productName = SmartTubeIOS;
 		};
 		AA01000000000000000000B1 /* SmartTubeIOSCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "SmartTubeIOS" */;
+			package = 644EA6428F48EF6B886E4B58 /* XCLocalSwiftPackageReference "../SmartTubeIOS" */;
 			productName = SmartTubeIOSCore;
 		};
 		B8401470D9A590E7F3685830 /* SmartTubeIOS */ = {

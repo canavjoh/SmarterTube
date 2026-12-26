@@ -95,7 +95,8 @@ extension PlaybackViewModel {
             await probeStreamMethod(method, video: video)
             return
         }
-        #if os(tvOS)
+        #if os(tvOS) || os(macOS)
+        // On the Mac this is simply the quickest native, ad-free route; the web-based ones follow.
         // tvOS cannot use the WKWebView/BotGuard recovery available on iOS/macOS.
         // Current yt-dlp uses VISIONOS as its primary JS-less Apple client. After
         // seeding a normal YouTube webpage session it returns token-free HLS with

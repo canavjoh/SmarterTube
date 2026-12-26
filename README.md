@@ -13,7 +13,8 @@ Inspired by the original [SmartTube Android app](https://github.com/yuliskov/Sma
 > Mac interface built for the Mac, and with Firebase analytics and crash reporting removed. GPL-3.0, like the original.
 >
 > The Mac interface lives in `SmartTubeIOS/Sources/SmartTubeIOS/Views/Mac`. To run it, open
-> `SmartTube.xcworkspace`, choose the **SmartTube** scheme and **My Mac**, and press Run. Or download the
+> `SmartTube.xcworkspace`, choose the **SmartTube** scheme and **My Mac**, and press Run, or run `scripts/build-mac.sh`.
+> No developer account is needed. Videos play directly, without ads, by default. You can also download the
 > `SmartTube-macOS` build from the latest run in the Actions tab. That build isn't notarized, so the first time, macOS
 > asks you to allow it in System Settings > Privacy & Security.
 >

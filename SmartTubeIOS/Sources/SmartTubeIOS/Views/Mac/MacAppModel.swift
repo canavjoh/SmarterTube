@@ -68,8 +68,8 @@ public final class MacAppModel {
     private var requestedVideo: Video?
     private var watchHistory: [Video] = []
     private var seenVideoIDs: Set<String> = []
-    /// Videos whose embed failed this session; they open in the direct player.
-    private var directOnlyVideoIDs: Set<String> = []
+    /// Videos the person switched, or whose embed failed. They keep that player this session.
+    private var playerOverrides: [String: Bool] = [:]
 
     // MARK: Dependencies
 
@@ -262,8 +262,7 @@ public final class MacAppModel {
         resumeTask?.cancel()
         requestedVideo = video
         seenVideoIDs.insert(video.id)
-        let useEmbed =
-            settings.settings.useTOSPlayerOnMac && !directOnlyVideoIDs.contains(video.id) && !video.isDownloaded
+        let useEmbed = (playerOverrides[video.id] ?? settings.settings.useTOSPlayerOnMac) && !video.isDownloaded
         if useEmbed { startEmbed(video) } else { startDirect(video) }
     }
 
@@ -334,7 +333,7 @@ public final class MacAppModel {
         guard let video = currentVideo else { return }
         let position = currentTime
         let wasEmbed = usesEmbed
-        if wasEmbed { directOnlyVideoIDs.insert(video.id) } else { directOnlyVideoIDs.remove(video.id) }
+        playerOverrides[video.id] = !wasEmbed
         requestedVideo = video
         if wasEmbed { startDirect(video) } else { startEmbed(video) }
         guard position > 5 else { return }
@@ -354,7 +353,7 @@ public final class MacAppModel {
     /// the direct player automatically.
     func handleEmbedError(_ error: TOSPlayerError?) {
         guard let error, error.isFatal, let video = requestedVideo, usesEmbed else { return }
-        directOnlyVideoIDs.insert(video.id)
+        playerOverrides[video.id] = false
         startDirect(video)
         toast = "YouTube's player couldn't open this video, so it's playing directly"
     }

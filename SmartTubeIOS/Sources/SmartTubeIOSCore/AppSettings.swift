@@ -313,11 +313,8 @@ public struct AppSettings: Codable {
         audioOnlyMode = false
         preferH264 = false
         iCloudSyncEnabled = false
-        #if os(macOS)
-        useTOSPlayerOnMac = true
-        #else
+        // This fork plays direct, ad-free streams by default; YouTube's embed is the alternative.
         useTOSPlayerOnMac = false
-        #endif
         settingsVersion = 1
     }
 }

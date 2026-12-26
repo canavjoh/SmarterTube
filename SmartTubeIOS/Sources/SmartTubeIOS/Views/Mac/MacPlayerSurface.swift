@@ -111,6 +111,7 @@ private struct MacDirectHost: NSViewRepresentable {
 
 private struct MacDirectOverlay: View {
     let vm: PlaybackViewModel
+    @Environment(MacAppModel.self) private var model
 
     var body: some View {
         if let error = vm.error, !vm.isLoading {
@@ -120,6 +121,8 @@ private struct MacDirectOverlay: View {
                 Text(error.localizedDescription)
             } actions: {
                 Button("Try Again") { vm.retryLoad() }
+                Button("Use YouTube Player") { model.switchPlayer() }
+                    .help("YouTube may show ads in its own player")
             }
             .background(.black)
             .environment(\.colorScheme, .dark)

@@ -89,12 +89,12 @@ private struct PlaybackPane: View {
         Form {
             Section {
                 Picker("Player", selection: $store.settings.useTOSPlayerOnMac) {
-                    Text("YouTube player").tag(true)
-                    Text("Direct player").tag(false)
+                    Text("Direct (no ads)").tag(false)
+                    Text("YouTube").tag(true)
                 }
             } footer: {
                 Text(
-                    "The YouTube player is the most reliable, and YouTube may show ads in it. The direct player has no ads and adds quality choice and Picture in Picture, but some videos may not open. The change applies to the next video."
+                    "The direct player has no ads, and offers quality choice and Picture in Picture. If a video won't open in it, you can switch that video to YouTube's player, which may show ads. The change applies to the next video."
                 )
                 .font(.caption).foregroundStyle(.secondary)
             }

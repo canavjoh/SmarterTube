@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -16,22 +16,16 @@ jobs:
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
           xcodebuild -version
-      - name: Remove Firebase from the Xcode project
-        run: |
-          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj --no-document
-          ruby scripts/remove-firebase.rb
-          git diff > project.patch
       - name: Build
         run: |
           set -o pipefail
           xcodebuild build -workspace SmartTube.xcworkspace -scheme SmartTube -configuration Release \
             -destination "generic/platform=macOS" -derivedDataPath build/dd \
-            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee build.log \
+            COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee build.log \
             | grep -E "error:|warning: .*Views/Mac|BUILD (SUCCEEDED|FAILED)" | sort -u
       - name: Package
         run: |
           APP=build/dd/Build/Products/Release/SmartTube.app
-          codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
           ditto -c -k --keepParent "$APP" SmartTube-macOS.zip
           shasum -a 256 SmartTube-macOS.zip
@@ -66,6 +60,5 @@ jobs:
             build.log
             test.log
             app.log
-            project.patch
             *.png
           if-no-files-found: ignore
