@@ -25,7 +25,8 @@ private let tosViewLog = Logger(subsystem: "com.void.smarttube.app", category: "
 //            audio continues in TOSMiniPlayerView.
 //
 // Entry path (macOS):
-//   MainSidebarView (RootView.swift)
+//   Not used by the Mac app, which hosts the player in Views/Mac/MacPlayerSurface.swift.
+//   Formerly: MainSidebarView (RootView.swift)
 //     └─ store.settings.useTOSPlayerOnMac == true
 //          └─ TOSPlayerView(video:api:)
 //

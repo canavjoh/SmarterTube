@@ -7,7 +7,7 @@ private let rootLog = Logger(subsystem: "com.void.smarttube.app", category: "Roo
 // MARK: - RootView
 //
 // Entry point that decides whether to show the main tab UI or the
-// sign-in screen.  On macOS it uses a sidebar-based navigation.
+// sign-in screen.  On macOS it shows MacRootView (see Views/Mac).
 
 public struct RootView: View {
     @Environment(AuthService.self) private var auth
@@ -37,7 +37,7 @@ public struct RootView: View {
             #if os(tvOS)
             MainTVTabView()
             #elseif os(macOS)
-            MainSidebarView()
+            MacRootView()
             #else
             MainTabView()
             #endif
@@ -375,95 +375,3 @@ struct MainTVTabView: View {
     }
 }
 #endif
-
-// MARK: - MainSidebarView  (macOS)
-
-struct MainSidebarView: View {
-    @Environment(AuthService.self) private var auth
-    @Environment(BrowseViewModel.self) private var browseVM
-    @Environment(SettingsStore.self) private var store
-    @Environment(\.innerTubeAPI) private var api
-    @State private var searchVM = SearchViewModel()
-
-    @State private var selectedSection: AppSection? = .home
-    /// Set when the IFrame player hits a fatal embed error on the current video so we
-    /// drop through to the standard PlayerView for that video only. Cleared when the
-    /// video changes.
-    @State private var tosPlayerFallbackVideoId: String? = nil
-
-    var body: some View {
-        @Bindable var browseVM = browseVM
-        ZStack {
-            NavigationSplitView {
-                List(AppSection.allCases, selection: $selectedSection) { section in
-                    Label(section.rawValue, systemImage: section.icon)
-                        .tag(section)
-                }
-                .navigationTitle("SmartTube")
-                if auth.isSignedIn {
-                    Divider()
-                    HStack {
-                        AsyncImage(url: auth.accountAvatarURL) { img in
-                            img.resizable()
-                        } placeholder: {
-                            Color.gray
-                        }
-                        .frame(width: 28, height: 28)
-                        .clipShape(Circle())
-                        Text(auth.accountName ?? "Account")
-                            .font(.subheadline)
-                    }
-                    .padding(.horizontal)
-                    .padding(.bottom, 8)
-                }
-            } detail: {
-                NavigationStack { (selectedSection ?? .home).destination(api: api) }
-            }
-            .environment(searchVM)
-            .onReceive(NotificationCenter.default.publisher(for: .activeChannelDidChange)) { _ in
-                selectedSection = .home
-            }
-
-            // Full-window player overlay — avoids macOS sheet coordinate issues that
-            // prevent XCUITest click events from reaching controls inside a popover window.
-            if let video = browseVM.deepLinkedVideo {
-                #if os(macOS)
-                let shouldUseTOS =
-                    store.settings.useTOSPlayerOnMac
-                    && tosPlayerFallbackVideoId != video.id
-                if shouldUseTOS {
-                    // TOS-compliant IFrame player experiment (macOS only, opt-in).
-                    // Falls back to the standard PlayerView on embedding-disabled videos.
-                    TOSPlayerView(video: video, api: api) {
-                        // Mark this video ID so the guard above drops to PlayerView.
-                        tosPlayerFallbackVideoId = video.id
-                    }
-                    .environment(store)
-                    .environment(auth)
-                    .environment(browseVM)
-                    .ignoresSafeArea()
-                } else {
-                    PlayerView(video: video, api: api)
-                        .environment(store)
-                        .environment(auth)
-                        .environment(browseVM)
-                        .ignoresSafeArea()
-                }
-                #else
-                PlayerView(video: video, api: api)
-                    .environment(store)
-                    .environment(auth)
-                    .environment(browseVM)
-                    .ignoresSafeArea()
-                #endif
-            }
-        }
-        // When a different video is opened, clear the per-video fallback guard so
-        // the next video gets a fresh attempt through the TOS player.
-        .onChange(of: browseVM.deepLinkedVideo?.id) { _, newId in
-            if newId != tosPlayerFallbackVideoId {
-                tosPlayerFallbackVideoId = nil
-            }
-        }
-    }
-}

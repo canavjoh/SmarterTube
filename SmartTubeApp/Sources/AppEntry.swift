@@ -1,5 +1,3 @@
-import FirebaseCore
-import FirebaseCrashlytics
 import SmartTubeIOS
 import SmartTubeIOSCore
 import SwiftUI
@@ -15,9 +13,7 @@ struct AppEntry: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     #endif
 
-    // Declared without default values so that init() can call FirebaseApp.configure()
-    // before any of these objects are instantiated. @State default values are evaluated
-    // before init() runs, which would trigger Firebase before it is configured.
+    // Declared without default values: init() wires these together.
     @State private var api: InnerTubeAPI
     @State private var authService: AuthService
     @State private var browseViewModel: BrowseViewModel
@@ -26,6 +22,9 @@ struct AppEntry: App {
     @State private var playerStateStore: PlayerStateStore
     @State private var tosPlayerStateStore: TOSPlayerStateStore
     @State private var playerRouter: PlayerRouter
+    #endif
+    #if os(macOS)
+    @State private var macModel: MacAppModel
     #endif
     @State private var deepLinkLaunchArgConsumed = false
     @State private var pendingVideoArgConsumed = false
@@ -52,18 +51,7 @@ struct AppEntry: App {
     private static let pendingRSSFeedKey = "pendingRSSFeedURL"
 
     init() {
-        // #92: read the setting before configuring Firebase (and before constructing
-        // anything below that might log through CrashlyticsLogger) so that when
-        // analytics are disabled, FirebaseApp.configure() is never called at all —
-        // no network calls at startup, fixing the delay some users saw when analytics
-        // domains are DNS-blocked. CrashlyticsLogger.isEnabled must be set first so its
-        // methods know to skip Crashlytics.crashlytics() instead of hitting the fatal
-        // "default app not configured" error.
         let settingsStore = SettingsStore()
-        CrashlyticsLogger.isEnabled = !settingsStore.settings.disableAnalytics
-        if CrashlyticsLogger.isEnabled {
-            FirebaseApp.configure()
-        }
         let poTokenProvider: (any PoTokenProvider)? = {
             if let url = settingsStore.settings.poTokenServiceURL {
                 return ServerPoTokenProvider(serviceURL: url)
@@ -72,10 +60,14 @@ struct AppEntry: App {
         }()
         let api = InnerTubeAPI(authToken: nil, poTokenProvider: poTokenProvider)
         _api = State(initialValue: api)
-        _authService = State(initialValue: AuthService())
+        let authService = AuthService()
+        _authService = State(initialValue: authService)
         let browseViewModel = BrowseViewModel(api: api)
         _browseViewModel = State(initialValue: browseViewModel)
         _settingsStore = State(initialValue: settingsStore)
+        #if os(macOS)
+        _macModel = State(initialValue: MacAppModel(api: api, settings: settingsStore, auth: authService))
+        #endif
         #if os(iOS)
         let playerStateStore = PlayerStateStore(api: api)
         let tosPlayerStateStore = TOSPlayerStateStore()
@@ -143,11 +135,13 @@ struct AppEntry: App {
 
     var body: some Scene {
         #if os(macOS)
-        WindowGroup {
+        // One window: the app has a single player, which can only be shown in one place.
+        Window("SmartTube", id: "main") {
             RootView()
                 .environment(authService)
                 .environment(browseViewModel)
                 .environment(settingsStore)
+                .environment(macModel)
                 .environment(\.innerTubeAPI, api)
                 #if ENABLE_DOWNLOADS
                 .environment(cardDownloadService)
@@ -188,14 +182,23 @@ struct AppEntry: App {
                 }
         }
         .defaultSize(width: 1280, height: 800)
+        .windowToolbarStyle(.unified)
+        .commands { MacCommands(model: macModel) }
+
+        Window("Keyboard Shortcuts", id: MacShortcutsView.windowID) {
+            MacShortcutsView()
+        }
+        .windowResizability(.contentSize)
+        .commandsRemoved()
 
         Settings {
-            SettingsView()
+            MacSettingsView()
                 .environment(authService)
-                .environment(browseViewModel)
                 .environment(settingsStore)
+                .environment(macModel)
+                .environment(\.innerTubeAPI, api)
                 .tint(settingsStore.settings.accentColor.color)
-                .frame(minWidth: 480)
+                .preferredColorScheme(settingsStore.settings.themeName.colorScheme)
         }
         #elseif os(tvOS)
         // tvOS: no Share Extension, no Settings scene, no App Group pending video.
@@ -420,10 +423,12 @@ struct AppEntry: App {
         // this video on the next cold start. When the app is already active, scenePhase
         // never transitions to .active, so the onChange handler never fires —
         // handleOpenURL is the only thing that runs, and it must clean up the key itself.
+        #if os(iOS)
         if let defaults = UserDefaults(suiteName: Self.appGroup) {
             defaults.removeObject(forKey: Self.pendingKey)
             defaults.synchronize()
         }
+        #endif
     }
 
     #if os(iOS)

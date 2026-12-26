@@ -1,0 +1,71 @@
+name: Mac app
+on:
+  push:
+    branches: [macos-native, master, main]
+  workflow_dispatch:
+concurrency: { group: "mac-${{ github.ref }}", cancel-in-progress: true }
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Remove Firebase from the Xcode project
+        run: |
+          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj --no-document
+          ruby scripts/remove-firebase.rb
+          git diff > project.patch
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -workspace SmartTube.xcworkspace -scheme SmartTube -configuration Release \
+            -destination "generic/platform=macOS" -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee build.log \
+            | grep -E "error:|warning: .*Views/Mac|BUILD (SUCCEEDED|FAILED)" | sort -u
+      - name: Package
+        run: |
+          APP=build/dd/Build/Products/Release/SmartTube.app
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          ditto -c -k --keepParent "$APP" SmartTube-macOS.zip
+          shasum -a 256 SmartTube-macOS.zip
+      - name: Launch and take a screenshot
+        run: |
+          APP=build/dd/Build/Products/Release/SmartTube.app
+          "$APP/Contents/MacOS/SmartTube" > app.log 2>&1 &
+          PID=$!
+          sleep 25
+          screencapture -x home.png || true
+          open "smarttube://video/jNQXAC9IVRw" || true
+          sleep 20
+          screencapture -x watch.png || true
+          kill -0 $PID || { echo "::error::The app quit during launch"; cat app.log; exit 1; }
+          kill $PID
+      - name: Unit tests
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          cd SmartTubeIOS && swift test --no-parallel 2>&1 | tee ../test.log | grep -E "error:|✘|Test run|failed" | tail -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SmartTube-macOS
+          path: SmartTube-macOS.zip
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostics
+          path: |
+            build.log
+            test.log
+            app.log
+            project.patch
+            *.png
+          if-no-files-found: ignore

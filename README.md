@@ -9,6 +9,16 @@ Zero ads. SponsorBlock auto-skip. DeArrow community titles. Google sign-in. Up t
 
 Inspired by the original [SmartTube Android app](https://github.com/yuliskov/SmartTube).
 
+> **About this fork.** A fork of [milika/SmartTubeIOS](https://github.com/milika/SmartTubeIOS) with a
+> Mac interface built for the Mac, and with Firebase analytics and crash reporting removed. GPL-3.0, like the original.
+>
+> The Mac interface lives in `SmartTubeIOS/Sources/SmartTubeIOS/Views/Mac`. To run it, open
+> `SmartTube.xcworkspace`, choose the **SmartTube** scheme and **My Mac**, and press Run. Or download the
+> `SmartTube-macOS` build from the latest run in the Actions tab. That build isn't notarized, so the first time, macOS
+> asks you to allow it in System Settings > Privacy & Security.
+>
+> The upstream Mac UI tests (`TOSPlayerUITests`, `Mac*UITests`) target the old interface and haven't been ported.
+
 ---
 
 ## Screenshots
@@ -65,7 +75,7 @@ Inspired by the original [SmartTube Android app](https://github.com/yuliskov/Sma
 
 ### Platforms
 - **iPhone & iPad** — iOS 17+
-- **macOS** — Mac Catalyst, macOS 14+ (Sonoma)
+- **macOS** — native SwiftUI/AppKit app, macOS 14+ (Sonoma)
 - **Apple TV** — tvOS 17+, full Siri Remote / d-pad navigation
 
 ---
@@ -102,7 +112,7 @@ open SmartTube.xcworkspace
 
 ### Signing
 
-The project requires an Apple Developer Team ID and a Firebase `GoogleService-Info.plist` to build.  
+The project requires an Apple Developer Team ID to build for a device.  
 Copy `SmartTubeApp/Config/Secrets.xcconfig.example` to `SmartTubeApp/Config/Secrets.xcconfig` and fill in your Team ID:
 
 ```
@@ -110,15 +120,14 @@ DEVELOPMENT_TEAM = YOUR_TEAM_ID
 SMARTTUBE_TV_TEAM = YOUR_TEAM_ID
 ```
 
-Add your own `GoogleService-Info.plist` to both `SmartTubeApp/SmartTubeApp/` (iOS) and `SmartTubeApp/Smart Tube/` (tvOS) (create a free Firebase project at [console.firebase.google.com](https://console.firebase.google.com) — only Analytics and Crashlytics are used).  
-All of these files are gitignored (via glob rules matching any `GoogleService-Info.plist` or `Secrets.xcconfig`) and will never be committed; `setup.sh` installs them for you if you have access to the private config repo.
+`Secrets.xcconfig` is gitignored and must never be committed.
 
 ---
 
 ## Contributing
 
 Pull requests are welcome. See [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) for the checklist.  
-Please ensure `Secrets.xcconfig` and `GoogleService-Info.plist` are **never** included in a PR.
+Please ensure `Secrets.xcconfig` is **never** included in a PR.
 
 ---
 

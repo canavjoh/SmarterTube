@@ -176,8 +176,9 @@ final class TOSPlayerViewModel: NSObject {
     let thumbnailURL: URL?
     /// Playlist context passed from `Video.playlistId`/`playlistIndex`. Non-nil
     /// when the video was opened from the CurrentQueue or a YouTube playlist.
-    let playlistId: String?
-    let playlistIndex: Int?
+    /// Mutable so a playing video can join the queue without restarting (Mac "Play Next").
+    var playlistId: String?
+    var playlistIndex: Int?
     /// Video IDs already played in this session — filtered from suggestions so
     /// the same videos don't cycle back on repeated swipes.
     var seenVideoIds: Set<String> = []
@@ -299,6 +300,10 @@ final class TOSPlayerViewModel: NSObject {
 
         let config = WKWebViewConfiguration()
         config.mediaTypesRequiringUserActionForPlayback = []
+        #if os(macOS)
+        // Lets the embed's own full-screen button work.
+        config.preferences.isElementFullscreenEnabled = true
+        #endif
         #if os(iOS)
         // CRITICAL on iOS: without this, YouTube's embed hijacks the native system
         // video player when the user taps play, taking control away from the WKWebView.
@@ -435,7 +440,12 @@ final class TOSPlayerViewModel: NSObject {
         // from frame 1, so we use a much smaller delay there. Production still
         // uses the cover-present, where a small delay is still needed.
         let useInlinePresentation = ProcessInfo.processInfo.arguments.contains("--uitesting-inline-tos")
+        #if os(macOS)
+        // No cover animation on the Mac: the web view is on screen as soon as it has a window.
+        let delaySeconds: TimeInterval = 0.2
+        #else
         let delaySeconds: TimeInterval = useInlinePresentation ? 0.3 : 1.5
+        #endif
         tosLog.notice(
             "[vm] startIfNeededWhenWindowReady — useInlinePresentation=\(useInlinePresentation) delaySeconds=\(delaySeconds)"
         )
@@ -600,6 +610,13 @@ final class TOSPlayerViewModel: NSObject {
         eval(
             "setPlaybackRate(\(rate))",
             "(function(){var v=document.querySelector('video');var ifr=document.querySelectorAll('iframe').length;if(v){v.playbackRate=\(rate);}return {found: !!v, iframes: ifr, playbackRate: v ? v.playbackRate : null};})();"
+        )
+    }
+
+    func toggleMute() {
+        eval(
+            "toggleMute",
+            "(function(){var v=document.querySelector('video');if(!v){return false;}var p=document.getElementById('movie_player');var m=!v.muted;v.muted=m;if(p){if(m&&p.mute){p.mute();}if(!m&&p.unMute){p.unMute();}}return m;})();"
         )
     }
 
