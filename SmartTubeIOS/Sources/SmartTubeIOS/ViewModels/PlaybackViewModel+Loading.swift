@@ -1147,6 +1147,13 @@ extension PlaybackViewModel {
                     shouldRetryWithFallback = hasAuthToken
                 case .httpError(403):
                     shouldRetryWithFallback = hasAuthToken
+                #if os(macOS)
+                case .unavailable:
+                    // The iOS client often answers with cipher-protected URLs only. Other
+                    // clients (VisionOS first) usually still have a playable stream, whether
+                    // or not anyone is signed in.
+                    shouldRetryWithFallback = true
+                #endif
                 default:
                     shouldRetryWithFallback = false
                 }
@@ -1155,8 +1162,11 @@ extension PlaybackViewModel {
             }
             if shouldRetryWithFallback {
                 playerLog.notice(
-                    "⚠️ \(error.localizedDescription) from primary client (signed-in user) — routing to exhaustiveRetry for fallback clients"
+                    "⚠️ \(error.localizedDescription) from primary client — routing to exhaustiveRetry for fallback clients"
                 )
+                #if os(macOS)
+                isLoading = true
+                #endif
                 exhaustiveRetryTask?.cancel()
                 exhaustiveRetryTask = Task { [weak self] in
                     await self?.exhaustiveRetry(video: video, originalError: error)

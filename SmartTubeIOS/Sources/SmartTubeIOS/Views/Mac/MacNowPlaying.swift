@@ -76,7 +76,7 @@ private final class MacNowPlayingCenter {
         guard !isRegistered else { return }
         isRegistered = true
         let commands = MPRemoteCommandCenter.shared()
-        let handle: (MPRemoteCommand, @escaping @MainActor (MacAppModel) -> Void) -> Void = { command, action in
+        let handle: (MPRemoteCommand, @escaping @MainActor (MacAppModel) -> Void) -> Void = { [weak model] command, action in
             command.addTarget { [weak model] _ in
                 Task { @MainActor in
                     if let model { action(model) }

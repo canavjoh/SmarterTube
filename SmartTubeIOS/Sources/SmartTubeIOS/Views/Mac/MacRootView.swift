@@ -116,11 +116,16 @@ private struct MacDetailView: View {
             root
                 .id(model.selection)
                 .navigationDestination(for: MacAppModel.Route.self) { route in
-                    switch route {
-                    case .watch: MacWatchView()
-                    case .channel(let id): MacChannelView(channelID: id)
-                    case .playlist(let id, let title): MacPlaylistView(playlistID: id, title: title)
+                    Group {
+                        switch route {
+                        case .watch: MacWatchView()
+                        case .channel(let id): MacChannelView(channelID: id)
+                        case .playlist(let id, let title): MacPlaylistView(playlistID: id, title: title)
+                        }
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    // Pushed pages are transparent by default and show the page underneath.
+                    .background(Color(nsColor: .windowBackgroundColor))
                 }
         }
         .overlay(alignment: .bottomTrailing) {
@@ -153,7 +158,7 @@ private struct MacSidebar: View {
     @Environment(MacAppModel.self) private var model
     @Environment(AuthService.self) private var auth
     @Environment(SettingsStore.self) private var store
-    @AppStorage("mac.sidebar.explore") private var showExplore = false
+    @AppStorage("mac.sidebar.explore") private var showExplore = true
     @AppStorage("mac.sidebar.playlists") private var showPlaylists = true
     @AppStorage("mac.sidebar.channels") private var showChannels = true
 

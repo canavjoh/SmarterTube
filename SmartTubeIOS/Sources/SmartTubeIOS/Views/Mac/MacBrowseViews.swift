@@ -60,6 +60,9 @@ struct MacSignInPrompt: View {
 // MARK: - Home
 
 struct MacHomeView: View {
+    /// Videos above the Shorts shelf. 12 fills whole rows at 2, 3, 4 and 6 columns.
+    private static let leadingCount = 12
+
     @Environment(MacAppModel.self) private var model
     @Environment(AuthService.self) private var auth
 
@@ -68,12 +71,12 @@ struct MacHomeView: View {
         let videos = model.visible(home.homeRegularVideos)
         let shorts = model.settings.settings.hideShorts ? [] : model.visible(home.homeShortsVideos)
         MacPage(isLoading: home.isLoadingAny || home.sections.contains { $0.isLoadingMore }, isEmpty: videos.isEmpty) {
-            MacVideoGrid(videos: Array(videos.prefix(8))).padding(.horizontal, 20)
+            MacVideoGrid(videos: Array(videos.prefix(Self.leadingCount))).padding(.horizontal, 20)
             if !shorts.isEmpty {
                 Text("Shorts").font(.title2.bold()).padding(.horizontal, 20)
                 MacShortsShelf(videos: shorts) { home.loadNextShortsPage() }
             }
-            MacVideoGrid(videos: Array(videos.dropFirst(8)), loadMore: { home.loadMoreMerged() })
+            MacVideoGrid(videos: Array(videos.dropFirst(Self.leadingCount)), loadMore: { home.loadMoreMerged() })
                 .padding(.horizontal, 20)
         } empty: {
             ContentUnavailableView {
