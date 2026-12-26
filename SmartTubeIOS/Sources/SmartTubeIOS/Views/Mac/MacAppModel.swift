@@ -116,19 +116,35 @@ public final class MacAppModel {
     func submitSearch() {
         let text = search.query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
-        if let url = URL(string: text), let id = YouTubeLinkHandler.videoID(from: url) {
-            search.query = ""
-            isSearchPresented = false
-            play(Video(id: id, title: "", channelTitle: ""))
-            return
-        }
+        if openLinkFromSearchField() { return }
         show(.search)
         search.search()
     }
 
+    /// Plays the link in the search field, if that's what it holds. Called on every change, so a
+    /// pasted link opens without pressing Return.
+    @discardableResult
+    func openLinkFromSearchField() -> Bool {
+        guard let id = Self.videoID(inPasted: search.query) else { return false }
+        search.query = ""
+        isSearchPresented = false
+        play(Video(id: id, title: "", channelTitle: ""))
+        return true
+    }
+
+    /// The video a pasted link points to. Accepts links without "https://" and links copied
+    /// along with other text, such as a shared message.
+    nonisolated static func videoID(inPasted text: String) -> String? {
+        for word in text.split(whereSeparator: \.isWhitespace) {
+            let link = word.trimmingCharacters(in: CharacterSet(charactersIn: "<>()[]\"'.,"))
+            let full = link.contains("://") ? link : "https://\(link)"
+            if let url = URL(string: full), let id = YouTubeLinkHandler.videoID(from: url) { return id }
+        }
+        return nil
+    }
+
     func openLinkFromClipboard() {
-        let text = NSPasteboard.general.string(forType: .string)?.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let text, let url = URL(string: text), let id = YouTubeLinkHandler.videoID(from: url) else {
+        guard let id = Self.videoID(inPasted: NSPasteboard.general.string(forType: .string) ?? "") else {
             toast = "There's no YouTube link on the clipboard"
             return
         }
@@ -691,9 +707,15 @@ public final class MacAppModel {
     }
 
     private func handleKey(code: UInt16, modifiers: UInt, characters: String) -> Bool {
-        guard modifiers == 0, engine != nil, let window, NSApp.keyWindow === window,
-            window.attachedSheet == nil, !(window.firstResponder is NSText)
+        guard let window, NSApp.keyWindow === window, window.attachedSheet == nil,
+            !(window.firstResponder is NSText)
         else { return false }
+        // Command-V outside a text field plays a copied YouTube link.
+        if modifiers == NSEvent.ModifierFlags.command.rawValue, characters.lowercased() == "v" {
+            openLinkFromClipboard()
+            return true
+        }
+        guard modifiers == 0, engine != nil else { return false }
         switch code {
         case 49:  // Space
             togglePlayPause()

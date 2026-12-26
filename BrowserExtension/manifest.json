@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Open YouTube in SmartTube",
+  "version": "1.0",
+  "description": "Opens YouTube videos in the SmartTube Mac app. Click the icon to turn it on or off.",
+  "icons": {
+    "16": "icons/Icon-16.png",
+    "48": "icons/Icon-48.png",
+    "128": "icons/Icon-128.png"
+  },
+  "action": { "default_title": "Open YouTube in SmartTube: on" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "js": ["content.js"],
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*", "*://youtube.com/*"],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": ["storage"]
+}

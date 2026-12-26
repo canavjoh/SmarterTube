@@ -56,6 +56,7 @@ struct MacRootView: View {
         }
         .modifier(MacNowPlaying())
         .onAppear { model.installKeyMonitor() }
+        .onChange(of: search.query) { _, _ in model.openLinkFromSearchField() }
         .task(id: search.query) { await search.updateSuggestions(for: search.query) }
         .task(id: auth.accessToken) {
             model.applyCredentials()

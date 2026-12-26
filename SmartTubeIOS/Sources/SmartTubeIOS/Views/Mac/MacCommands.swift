@@ -133,6 +133,7 @@ public struct MacShortcutsView: View {
     public init() {}
 
     private let shortcuts: [(String, String)] = [
+        ("⌘V or ⌘O", "Play a copied YouTube link"),
         ("Space or K", "Play or pause"),
         ("← and →", "Skip back or forward"),
         ("J and L", "Back or forward 10 seconds"),

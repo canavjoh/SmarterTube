@@ -18,6 +18,9 @@ Inspired by the original [SmartTube Android app](https://github.com/yuliskov/Sma
 > `SmartTube-macOS` build from the latest run in the Actions tab. That build isn't notarized, so the first time, macOS
 > asks you to allow it in System Settings > Privacy & Security.
 >
+> **YouTube links in your browser.** `BrowserExtension` sends YouTube videos to the app from Chrome and other
+> Chromium browsers. Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick that folder.
+>
 > The upstream Mac UI tests (`TOSPlayerUITests`, `Mac*UITests`) target the old interface and haven't been ported.
 
 ---

@@ -56,6 +56,22 @@ struct MacAppModelTests {
         #expect(result.map(\.id) == ["a", "d"])
     }
 
+    @Test(
+        "Finds the video in pasted text",
+        arguments: [
+            "https://www.youtube.com/watch?v=jNQXAC9IVRw&t=5", "youtu.be/jNQXAC9IVRw?si=abc",
+            "www.youtube.com/shorts/jNQXAC9IVRw", "https://www.youtube.com/live/jNQXAC9IVRw",
+            "Look at this: https://youtu.be/jNQXAC9IVRw.",
+        ])
+    func pastedLinks(text: String) {
+        #expect(MacAppModel.videoID(inPasted: text) == "jNQXAC9IVRw")
+    }
+
+    @Test("Ordinary searches aren't mistaken for links", arguments: ["cat videos", "youtube.com", ""])
+    func searchesAreNotLinks(text: String) {
+        #expect(MacAppModel.videoID(inPasted: text) == nil)
+    }
+
     @Test("Speeds read naturally")
     func speedLabels() {
         #expect(MacAppModel.speedLabel(1) == "Normal")

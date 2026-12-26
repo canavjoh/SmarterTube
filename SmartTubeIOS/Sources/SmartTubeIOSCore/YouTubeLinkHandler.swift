@@ -48,7 +48,7 @@ public enum YouTubeLinkHandler {
         let pathComponents = path.split(separator: "/", omittingEmptySubsequences: true).map(String.init)
         if pathComponents.count >= 2 {
             let segment = pathComponents[0].lowercased()
-            if segment == "shorts" || segment == "v" {
+            if ["shorts", "v", "live", "embed"].contains(segment) {
                 return validID(pathComponents[1])
             }
         }

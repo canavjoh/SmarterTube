@@ -288,6 +288,9 @@ struct MacChannelLink: View {
 }
 
 extension Video {
+    /// Like `shareURL`, but tells our browser extension not to send the video straight back here.
+    var browserURL: URL? { URL(string: "https://www.youtube.com/watch?v=\(id)#browser") }
+
     /// "1.2M views · 3 days ago"
     var macDetails: String? {
         var parts: [String] = []
@@ -366,7 +369,7 @@ struct MacVideoMenu: View {
             Button("Go to Channel") { model.openChannel(id: id) }
         }
         if let url = video.shareURL {
-            Button("Open in Browser") { openURL(url) }
+            Button("Open in Browser") { openURL(video.browserURL ?? url) }
             Button("Copy Link") { model.copyLink(video) }
             ShareLink("Share…", item: url)
         }
