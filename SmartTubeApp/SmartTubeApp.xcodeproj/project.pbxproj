@@ -911,6 +911,7 @@
 		0FBA651F0825F996F27B7476 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = SmartTubeDownloadWidget;
+			platformFilter = ios;
 			target = 92FF8ABD9CCECACCB7D9D2F1 /* SmartTubeDownloadWidget */;
 			targetProxy = 49607BD3D63D4720113FA32C /* PBXContainerItemProxy */;
 		};
@@ -921,12 +922,14 @@
 		};
 		67A5E80A2FB3932400C53D61 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
+			platformFilter = ios;
 			target = 67A5E7F22FB3932400C53D61 /* SafariExtension */;
 			targetProxy = 67A5E8092FB3932400C53D61 /* PBXContainerItemProxy */;
 		};
 		AA01000000000000000000B0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = SmartTubeShareExtension;
+			platformFilter = ios;
 			target = AA01000000000000000000A7 /* SmartTubeShareExtension */;
 			targetProxy = AA01000000000000000000AF /* PBXContainerItemProxy */;
 		};
