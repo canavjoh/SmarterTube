@@ -72,7 +72,7 @@
 		AA1700000000000000002002 /* WrongVideoRegressionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1700000000000000002001 /* WrongVideoRegressionUITests.swift */; };
 		AA1800000000000000002002 /* StreamMethodProbeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1800000000000000002001 /* StreamMethodProbeUITests.swift */; };
 		AB01CD23EF456789AB01CD23 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB01CD23EF456789AB01CD24 /* AppDelegate.swift */; };
-		'AP000000000000000000001B' = {isa = PBXBuildFile; fileRef = AP000000000000000000001A; };
+		AP000000000000000000001B = {isa = PBXBuildFile; fileRef = AP000000000000000000001A; };
 		B0C1D2E3F4A5B6C7D8E9F0A1 /* ShortsNavigationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B0C1D2E3F4A5B6C7D8E9F0 /* ShortsNavigationUITests.swift */; };
 		B4C8D3E4F5A6B7C8D9E0F1A2 /* PlayerAndMiniPlayerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B7C2D4E5F6A7B8C9D0E1F2 /* PlayerAndMiniPlayerUITests.swift */; };
 		B8C9D0E1F2A3B4C5D6E7F8A9 /* HomeShortsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B8C9D0E1F2A3B4C5D6E7F8 /* HomeShortsUITests.swift */; };
@@ -92,20 +92,20 @@
 		E7F8A9B0C1D2E3F4A5B6C7D8 /* LibraryUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8A9B0C1D2E3F4A5B6C7D8E9 /* LibraryUITests.swift */; };
 		F1A2B3C4D5E6F7A8B9C0D1E2 /* HomeShortsRowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2F3A4B5C6D7E8F9A0B1C2D3 /* HomeShortsRowUITests.swift */; };
 		F1CDC40190BFE18C52E5AD1B /* SmartTubeIOSCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D96747315A9E066D09F1F4E /* SmartTubeIOSCore */; };
-		'MAC000000000000000001A2' = {isa = PBXBuildFile; fileRef = MAC000000000000000001A1; };
-		'MAC000000000000000002A2' = {isa = PBXBuildFile; fileRef = MAC000000000000000002A1; };
-		'MAC000000000000000003A2' = {isa = PBXBuildFile; fileRef = MAC000000000000000003A1; };
-		'RS000000000000000000001B' = {isa = PBXBuildFile; fileRef = RS000000000000000000001A; };
-		'SE000000000000000000001B' = {isa = PBXBuildFile; fileRef = SE000000000000000000001A; };
-		'SE000000000000000000002B' = {isa = PBXBuildFile; fileRef = SE000000000000000000002A; };
-		'SP0000000000000000001A2' = {isa = PBXBuildFile; fileRef = SP0000000000000000001A1; };
-		'SS0000000000000000001A2' = {isa = PBXBuildFile; fileRef = SS0000000000000000001A1; };
-		'SX0000000000000000001A2' = {isa = PBXBuildFile; fileRef = SX0000000000000000001A1; };
-		'SX0000000000000000001B2' = {isa = PBXBuildFile; fileRef = SX0000000000000000001B1; };
-		'TI0000000000000000001A2' = {isa = PBXBuildFile; fileRef = TI0000000000000000001A1; };
-		'TV00000000000000000000B02' = {isa = PBXBuildFile; fileRef = TV00000000000000000000B01; };
-		'TV00000000000000000000R02' = {isa = PBXBuildFile; fileRef = TV00000000000000000000R01; };
-		'TW0000000000000000001A2' = {isa = PBXBuildFile; fileRef = TW0000000000000000001A1; };
+		MAC000000000000000001A2 = {isa = PBXBuildFile; fileRef = MAC000000000000000001A1; };
+		MAC000000000000000002A2 = {isa = PBXBuildFile; fileRef = MAC000000000000000002A1; };
+		MAC000000000000000003A2 = {isa = PBXBuildFile; fileRef = MAC000000000000000003A1; };
+		RS000000000000000000001B = {isa = PBXBuildFile; fileRef = RS000000000000000000001A; };
+		SE000000000000000000001B = {isa = PBXBuildFile; fileRef = SE000000000000000000001A; };
+		SE000000000000000000002B = {isa = PBXBuildFile; fileRef = SE000000000000000000002A; };
+		SP0000000000000000001A2 = {isa = PBXBuildFile; fileRef = SP0000000000000000001A1; };
+		SS0000000000000000001A2 = {isa = PBXBuildFile; fileRef = SS0000000000000000001A1; };
+		SX0000000000000000001A2 = {isa = PBXBuildFile; fileRef = SX0000000000000000001A1; };
+		SX0000000000000000001B2 = {isa = PBXBuildFile; fileRef = SX0000000000000000001B1; };
+		TI0000000000000000001A2 = {isa = PBXBuildFile; fileRef = TI0000000000000000001A1; };
+		TV00000000000000000000B02 = {isa = PBXBuildFile; fileRef = TV00000000000000000000B01; };
+		TV00000000000000000000R02 = {isa = PBXBuildFile; fileRef = TV00000000000000000000R01; };
+		TW0000000000000000001A2 = {isa = PBXBuildFile; fileRef = TW0000000000000000001A1; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -241,7 +241,7 @@
 		AA1800000000000000002001 /* StreamMethodProbeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamMethodProbeUITests.swift; sourceTree = "<group>"; };
 		AB01CD23EF456789AB01CD24 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AE55B486AFD7F51FEF1874FF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		'AP000000000000000000001A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayUITests.swift; sourceTree = "<group>"; };
+		AP000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayUITests.swift; sourceTree = "<group>"; };
 		B2C3D4E5F6A7B8C9D0E1F2A3 /* PlayerNavigationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerNavigationUITests.swift; sourceTree = "<group>"; };
 		B7482B081D440A26079AA9BC /* SmartTubeIOS */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SmartTubeIOS; path = ../SmartTubeIOS; sourceTree = SOURCE_ROOT; };
 		C3E4F5A6B7C8D9E0F1A2B3C4 /* SubscriptionsPlaybackUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionsPlaybackUITests.swift; sourceTree = "<group>"; };
@@ -254,20 +254,20 @@
 		E2F3A4B5C6D7E8F9A0B1C2D3 /* HomeShortsRowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeShortsRowUITests.swift; sourceTree = "<group>"; };
 		F4A5B6C7D8E9F0A1B2C3D4E5 /* CategoryChipHTTP400UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryChipHTTP400UITests.swift; sourceTree = "<group>"; };
 		F8A9B0C1D2E3F4A5B6C7D8E9 /* LibraryUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryUITests.swift; sourceTree = "<group>"; };
-		'MAC000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
-		'MAC000000000000000002A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
-		'MAC000000000000000003A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerUITests.swift; sourceTree = "<group>"; };
-		'RS000000000000000000001A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RSSFeedsUITests.swift; sourceTree = "<group>"; };
-		'SE000000000000000000001A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionUITests.swift; sourceTree = "<group>"; };
-		'SE000000000000000000002A' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionE2EUITests.swift; sourceTree = "<group>"; };
-		'SP0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPauseControlsUITests.swift; sourceTree = "<group>"; };
-		'SS0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedSrcSwapSpikeUITests.swift; sourceTree = "<group>"; };
-		'SX0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPlayerUITests.swift; sourceTree = "<group>"; };
-		'SX0000000000000000001B1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsVisualPlaybackUITests.swift; sourceTree = "<group>"; };
-		'TI0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerIOSUITests.swift; sourceTree = "<group>"; };
-		'TV00000000000000000000B01' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
-		'TV00000000000000000000R01' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
-		'TW0000000000000000001A1' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerSwipeNavigationUITests.swift; sourceTree = "<group>"; };
+		MAC000000000000000001A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
+		MAC000000000000000002A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
+		MAC000000000000000003A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerUITests.swift; sourceTree = "<group>"; };
+		RS000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RSSFeedsUITests.swift; sourceTree = "<group>"; };
+		SE000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionUITests.swift; sourceTree = "<group>"; };
+		SE000000000000000000002A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionE2EUITests.swift; sourceTree = "<group>"; };
+		SP0000000000000000001A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPauseControlsUITests.swift; sourceTree = "<group>"; };
+		SS0000000000000000001A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedSrcSwapSpikeUITests.swift; sourceTree = "<group>"; };
+		SX0000000000000000001A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsEmbedPlayerUITests.swift; sourceTree = "<group>"; };
+		SX0000000000000000001B1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsVisualPlaybackUITests.swift; sourceTree = "<group>"; };
+		TI0000000000000000001A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerIOSUITests.swift; sourceTree = "<group>"; };
+		TV00000000000000000000B01 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVVideoPlaybackBenchmarkUITests.swift; sourceTree = "<group>"; };
+		TV00000000000000000000R01 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVWKHLSReplayRegressionUITests.swift; sourceTree = "<group>"; };
+		TW0000000000000000001A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TOSPlayerSwipeNavigationUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
