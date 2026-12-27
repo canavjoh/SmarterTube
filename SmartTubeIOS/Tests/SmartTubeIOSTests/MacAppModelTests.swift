@@ -72,6 +72,29 @@ struct MacAppModelTests {
         #expect(MacAppModel.videoID(inPasted: text) == nil)
     }
 
+    @Test("Titles become usable file names")
+    func fileNames() {
+        #expect(MacAppModel.fileName(for: "AC/DC: Live") == "AC-DC- Live")
+        #expect(MacAppModel.fileName(for: "...") == "YouTube Video")
+    }
+
+    @Test("Live videos can't be downloaded")
+    func liveIsNotDownloadable() {
+        let model = makeModel()
+        var live = video("live-test-video")
+        #expect(model.downloads.canDownload(live))
+        live.isLive = true
+        #expect(!model.downloads.canDownload(live))
+    }
+
+    @Test("File sizes are read from YouTube's headers and addresses")
+    func streamSizes() throws {
+        #expect(StreamRange.total(in: "bytes 0-99/1234") == 1234)
+        #expect(StreamRange.total(in: nil) == nil)
+        let url = try #require(URL(string: "https://example.com/videoplayback?itag=137&clen=42"))
+        #expect(StreamRange.declaredSize(of: url) == 42)
+    }
+
     @Test("Speeds read naturally")
     func speedLabels() {
         #expect(MacAppModel.speedLabel(1) == "Normal")

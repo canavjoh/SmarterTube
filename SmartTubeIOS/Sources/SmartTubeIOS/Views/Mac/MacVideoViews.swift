@@ -188,6 +188,8 @@ struct MacThumbnail: View {
 
     private var candidates: [URL] {
         var urls: [URL?] = []
+        // The saved picture of a download, so it shows without a connection.
+        if let file = video.thumbnailURL, file.isFileURL { urls.append(file) }
         if store.settings.deArrowEnabled, let time = video.deArrowThumbnailTimestamp {
             urls.append(URL(string: "https://i.ytimg.com/vi/\(video.id)/\(Int(time)).jpg"))
         }
@@ -356,6 +358,7 @@ struct MacVideoMenu: View {
         Button("Play Next") { model.enqueue(video, next: true) }
         Button("Add to Queue") { model.enqueue(video, next: false) }
         Divider()
+        MacDownloadMenuItems(video: video)
         if auth.isSignedIn {
             if video.playlistId == "WL" {
                 Button("Remove from Watch Later") { removeFromWatchLater() }

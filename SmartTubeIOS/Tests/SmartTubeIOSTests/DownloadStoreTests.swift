@@ -1,5 +1,5 @@
-// Downloading is compiled out (App Store guideline 5.2.3). Define ENABLE_DOWNLOADS to build it.
-#if ENABLE_DOWNLOADS
+// Downloading is compiled out of the iOS and tvOS apps (App Store guideline 5.2.3).
+#if ENABLE_DOWNLOADS || os(macOS)
 import Foundation
 import Testing
 

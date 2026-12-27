@@ -72,7 +72,8 @@ Inspired by the original [SmartTube Android app](https://github.com/yuliskov/Sma
 - Google OAuth sign-in (YouTube TV device-code flow)
 - Safari Web Extension — auto-redirects YouTube, Shorts, and Music links to SmartTube
 - Share Extension — share YouTube links from any app directly into SmartTube
-- Video downloads with live-activity progress; Downloads screen in Library
+- Mac: download videos as MP4 files (up to 1080p) to watch offline, or save a copy anywhere
+- iOS: video downloads with live-activity progress; Downloads screen in Library
 - WatchTime reporting and Like / Dislike support
 - VPN / IP-block detection with a clear, non-retrying error banner
 - Comments, Stats for Nerds

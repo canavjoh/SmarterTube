@@ -63,6 +63,7 @@ private struct MacGoCommands: View {
         Button("History") { model.show(.section(.history)) }.keyboardShortcut("3")
         Button("Watch Later") { model.show(.section(.watchLater)) }.keyboardShortcut("4")
         Button("Queue") { model.show(.queue) }.keyboardShortcut("5")
+        Button("Downloads") { model.show(.downloads) }.keyboardShortcut("6")
         Divider()
         Button("Now Playing") { model.showWatchPage() }
             .keyboardShortcut("l")
@@ -104,6 +105,9 @@ private struct MacPlaybackCommands: View {
             .keyboardShortcut("f", modifiers: [.command, .shift])
             Button(model.usesEmbed ? "Switch to Direct Player" : "Switch to YouTube Player") { model.switchPlayer() }
             if let video = model.currentVideo {
+                Button("Download") { model.download(video) }
+                    .keyboardShortcut("s")
+                    .disabled(!model.downloads.canDownload(video))
                 Button("Copy Link") { model.copyLink(video) }
                     .keyboardShortcut("c", modifiers: [.command, .shift])
             }
@@ -142,6 +146,7 @@ public struct MacShortcutsView: View {
         ("F", "Full-screen video"),
         ("T", "Hide or show the sidebar"),
         ("M", "Mute"),
+        ("⌘S", "Download the video"),
         ("⇧N and ⇧P", "Next or previous video"),
         ("Esc", "Leave full-screen video"),
     ]

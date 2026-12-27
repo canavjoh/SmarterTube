@@ -129,6 +129,7 @@ private struct MacVideoDetails: View {
                 }
                 .fixedSize()
             }
+            MacDownloadButton(video: video)
             if let url = video.shareURL {
                 ShareLink(item: url).labelStyle(.iconOnly).help("Share")
             }

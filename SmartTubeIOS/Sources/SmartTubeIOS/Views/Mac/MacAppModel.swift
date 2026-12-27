@@ -78,6 +78,7 @@ public final class MacAppModel {
     let auth: AuthService
     let search: SearchViewModel
     let home: HomeViewModel
+    let downloads: MacDownloads
     @ObservationIgnored private var feeds: [BrowseSection.SectionType: BrowseViewModel] = [:]
     @ObservationIgnored private lazy var directPlayer = PlaybackViewModel(api: api)
     @ObservationIgnored weak var window: NSWindow?
@@ -91,6 +92,7 @@ public final class MacAppModel {
         self.auth = auth
         self.search = SearchViewModel(api: api)
         self.home = HomeViewModel(api: api)
+        self.downloads = MacDownloads(api: api, settings: settings)
     }
 
     func feed(_ type: BrowseSection.SectionType) -> BrowseViewModel {
@@ -274,8 +276,11 @@ public final class MacAppModel {
         }
     }
 
-    private func start(_ video: Video) {
+    private func start(_ requested: Video) {
         resumeTask?.cancel()
+        var video = requested
+        // Play the saved copy of a downloaded video, wherever it was opened from.
+        video.localFileURL = downloads.entry(for: video.id)?.fileURL
         requestedVideo = video
         seenVideoIDs.insert(video.id)
         let useEmbed = (playerOverrides[video.id] ?? settings.settings.useTOSPlayerOnMac) && !video.isDownloaded

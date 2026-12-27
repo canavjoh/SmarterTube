@@ -468,16 +468,4 @@ struct MacRSSView: View {
         .task { rss.load() }
     }
 }
-
-// MARK: - Downloads
-
-struct MacDownloadsView: View {
-    var body: some View {
-        #if ENABLE_DOWNLOADS
-        DownloadsView().environment(DownloadStore.shared).navigationTitle("Downloads")
-        #else
-        ContentUnavailableView("Downloads Aren't Available in This Build", systemImage: "arrow.down.circle")
-        #endif
-    }
-}
 #endif

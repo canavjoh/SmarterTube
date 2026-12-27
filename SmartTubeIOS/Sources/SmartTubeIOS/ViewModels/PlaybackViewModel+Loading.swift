@@ -406,7 +406,9 @@ extension PlaybackViewModel {
         // thereafter (TTL ~12 h). The 2 s timeout is a safety net for slow networks only.
         let capturedAPI = api
         let capturedVideoId = video.id
-        if !(await api.hasPoToken(for: video.id)) {
+        // A downloaded video needs none of the stream lookups below.
+        let playsLocalFile = video.localFileURL.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
+        if !playsLocalFile, !(await api.hasPoToken(for: video.id)) {
             await withTaskGroup(of: Void.self) { group in
                 group.addTask { await capturedAPI.prefetchPoToken(for: capturedVideoId) }
                 group.addTask { try? await Task.sleep(nanoseconds: 2_000_000_000) }
@@ -419,7 +421,7 @@ extension PlaybackViewModel {
         // Takes 3–8 s; by the time the primary attempt fails and exhaustiveRetry runs,
         // it may be ready to provide a full getMinter-minted token (CDN-accepted for rqh=1).
         // Zero impact on primary path timing — runs concurrently.
-        if !BotGuardWebViewRunner.shared.isReady {
+        if !playsLocalFile, !BotGuardWebViewRunner.shared.isReady {
             let capturedVideoIdForWV = video.id
             Task { @MainActor in
                 await BotGuardWebViewRunner.shared.prepare(for: capturedVideoIdForWV)
@@ -440,7 +442,7 @@ extension PlaybackViewModel {
         // Reuse an in-flight pre-warm started by stop() for the same video (fix10).
         // If stop() already started serialExtract for this videoId, wkHLSEarlyTask is
         // non-nil and for the same video — just let it run; racePathB awaits its value.
-        if wkHLSEarlyTask == nil {
+        if !playsLocalFile, wkHLSEarlyTask == nil {
             wkHLSEarlyTaskVideoId = capturedVideoIdForHLS
             wkHLSEarlyTask = Task { @MainActor in
                 // priorityExtract bypasses pendingSerialTask chaining → wv.load() starts
@@ -462,6 +464,8 @@ extension PlaybackViewModel {
             if localURL.path.hasPrefix(downloadsDir),
                 FileManager.default.fileExists(atPath: localURL.path)
             {
+                savedPositionToRestore = await VideoStateStore.shared.state(for: video.id)?.position
+                guard !Task.isCancelled else { return }
                 let item = AVPlayerItem(url: localURL)
                 item.audioTimePitchAlgorithm = .spectral
                 // Wire up observers BEFORE replaceCurrentItem (task-80 rule).
@@ -473,6 +477,10 @@ extension PlaybackViewModel {
                         case .readyToPlay:
                             playerLog.notice(
                                 "[benchmark] readyToPlay — local-file — videoId=\(video.id) title=\(video.title)")
+                            let seconds = item.duration.seconds
+                            self.duration = seconds.isFinite ? seconds : video.duration ?? 0
+                            if let position = self.savedPositionToRestore, position > 0 { self.seek(to: position) }
+                            self.savedPositionToRestore = nil
                             self.loadAudioTracks(from: item)
                             self.isLoading = false
                         case .failed:
@@ -569,7 +577,7 @@ extension PlaybackViewModel {
                 // previous YouTube session so autoplay does not fire a YouTube video when
                 // the download ends. (Bug #224: wrong video played after local file ends.)
                 relatedVideos = []
-                hasNext = false
+                hasNext = video.playlistId == CurrentQueueStore.playlistID
                 #if canImport(UIKit)
                 UIApplication.shared.isIdleTimerDisabled = true
                 updateNowPlayingInfo()

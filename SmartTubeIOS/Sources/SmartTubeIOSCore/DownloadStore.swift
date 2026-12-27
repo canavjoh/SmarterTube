@@ -1,5 +1,6 @@
-// Downloading is compiled out (App Store guideline 5.2.3). Define ENABLE_DOWNLOADS to build it.
-#if ENABLE_DOWNLOADS
+// Downloading is compiled out of the iOS and tvOS apps (App Store guideline 5.2.3); define
+// ENABLE_DOWNLOADS to build it there. The Mac app isn't distributed through the App Store and has it.
+#if ENABLE_DOWNLOADS || os(macOS)
 import Foundation
 import Observation
 
@@ -16,6 +17,9 @@ public struct DownloadedVideo: Codable, Sendable, Identifiable {
     public let duration: Double
     public let fileURL: URL
     public let downloadedAt: Date
+    public let channelId: String?
+    /// Picture height in pixels, when known.
+    public let height: Int?
 
     public init(
         videoId: String,
@@ -24,7 +28,9 @@ public struct DownloadedVideo: Codable, Sendable, Identifiable {
         thumbnailURL: URL?,
         duration: Double,
         fileURL: URL,
-        downloadedAt: Date
+        downloadedAt: Date,
+        channelId: String? = nil,
+        height: Int? = nil
     ) {
         self.videoId = videoId
         self.title = title
@@ -33,6 +39,8 @@ public struct DownloadedVideo: Codable, Sendable, Identifiable {
         self.duration = duration
         self.fileURL = fileURL
         self.downloadedAt = downloadedAt
+        self.channelId = channelId
+        self.height = height
     }
 
     /// Synthesises a `Video` value with `localFileURL` set to `fileURL`,
@@ -42,6 +50,7 @@ public struct DownloadedVideo: Codable, Sendable, Identifiable {
             id: videoId,
             title: title,
             channelTitle: channelTitle,
+            channelId: channelId,
             thumbnailURL: thumbnailURL,
             duration: duration
         )
@@ -70,7 +79,7 @@ public final class DownloadStore {
 
     public private(set) var entries: [DownloadedVideo] = []
 
-    private var downloadsDirectory: URL {
+    public var downloadsDirectory: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("SmartTubeDownloads")
     }
@@ -96,6 +105,16 @@ public final class DownloadStore {
         return downloadsDirectory.appendingPathComponent("\(encoded).mp4")
     }
 
+    /// Where the picture for a downloaded video is kept, so lists look right offline.
+    public func thumbnailURL(for videoId: String) -> URL {
+        destinationURL(for: videoId).deletingPathExtension().appendingPathExtension("jpg")
+    }
+
+    /// The download for a video, if its file is still there.
+    public func entry(for videoId: String) -> DownloadedVideo? {
+        entries.first { $0.videoId == videoId && FileManager.default.fileExists(atPath: $0.fileURL.path) }
+    }
+
     /// Adds or replaces a download record and persists the manifest.
     public func add(_ entry: DownloadedVideo) {
         entries.removeAll { $0.videoId == entry.videoId }
@@ -107,6 +126,7 @@ public final class DownloadStore {
     public func remove(videoId: String) {
         if let entry = entries.first(where: { $0.videoId == videoId }) {
             try? FileManager.default.removeItem(at: entry.fileURL)
+            try? FileManager.default.removeItem(at: thumbnailURL(for: videoId))
         }
         entries.removeAll { $0.videoId == videoId }
         saveManifest()
@@ -141,7 +161,9 @@ public final class DownloadStore {
                         thumbnailURL: entry.thumbnailURL,
                         duration: entry.duration,
                         fileURL: newURL,
-                        downloadedAt: entry.downloadedAt
+                        downloadedAt: entry.downloadedAt,
+                        channelId: entry.channelId,
+                        height: entry.height
                     )
                     _ = updated  // silence unused warning
                     migrated.append(corrected)
@@ -159,4 +181,4 @@ public final class DownloadStore {
         try? data.write(to: manifestURL, options: .atomic)
     }
 }
-#endif  // ENABLE_DOWNLOADS
+#endif  // ENABLE_DOWNLOADS || os(macOS)

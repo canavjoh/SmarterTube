@@ -176,9 +176,7 @@ private struct MacSidebar: View {
                 if auth.isSignedIn { row(.section(.watchLater), "Watch Later", "clock") }
                 row(.queue, "Queue", "list.triangle").badge(model.queue.count)
                 row(.rss, "RSS Feeds", "dot.radiowaves.up.forward")
-                #if ENABLE_DOWNLOADS
-                row(.downloads, "Downloads", "arrow.down.circle")
-                #endif
+                row(.downloads, "Downloads", "arrow.down.circle").badge(model.downloads.activeCount)
             }
             Section("Explore", isExpanded: $showExplore) {
                 row(.section(.music), "Music", "music.note")
