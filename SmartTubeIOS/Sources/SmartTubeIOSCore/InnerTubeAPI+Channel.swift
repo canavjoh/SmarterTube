@@ -24,6 +24,55 @@ extension InnerTubeAPI {
         return try parseChannel(from: data, channelId: resolvedId)
     }
 
+    // MARK: - Subscriptions
+
+    /// Subscribes the signed-in account to a channel.
+    public func subscribe(channelId: String) async throws {
+        try await editSubscription(endpoint: "subscription/subscribe", channelId: channelId)
+    }
+
+    /// Removes a channel from the signed-in account's subscriptions.
+    public func unsubscribe(channelId: String) async throws {
+        try await editSubscription(endpoint: "subscription/unsubscribe", channelId: channelId)
+    }
+
+    private func editSubscription(endpoint: String, channelId: String) async throws {
+        guard authToken != nil else { throw APIError.notAuthenticated }
+        let id = try await channelId.hasPrefix("@") ? resolveChannelHandle(channelId) : channelId
+        var body = makeBody(client: tvClientContext)
+        body["channelIds"] = [id]
+        _ = try await postTV(endpoint: endpoint, body: body)
+        tubeLog.notice("\(endpoint, privacy: .public) channelId=\(id, privacy: .public)")
+    }
+
+    /// Whether the signed-in account is subscribed to a channel, or `nil` if YouTube doesn't say.
+    public func fetchIsSubscribed(channelId: String) async throws -> Bool? {
+        guard authToken != nil else { return nil }
+        var body = makeBody(client: tvClientContext)
+        body["browseId"] = try await channelId.hasPrefix("@") ? resolveChannelHandle(channelId) : channelId
+        let page = try await postTV(endpoint: "browse", body: body)
+        return Self.parseIsSubscribed(from: page)
+    }
+
+    static func parseIsSubscribed(from json: Any, depth: Int = 0) -> Bool? {
+        guard depth < 50 else { return nil }
+        if let dict = json as? [String: Any] {
+            if let button = dict["subscribeButtonRenderer"] as? [String: Any],
+                let subscribed = button["subscribed"] as? Bool
+            {
+                return subscribed
+            }
+            for value in dict.values {
+                if let found = parseIsSubscribed(from: value, depth: depth + 1) { return found }
+            }
+        } else if let array = json as? [Any] {
+            for value in array {
+                if let found = parseIsSubscribed(from: value, depth: depth + 1) { return found }
+            }
+        }
+        return nil
+    }
+
     /// Lightweight channel thumbnail fetch.
     /// Requests the About tab (params `EgVhYm91dA==`) which returns only channel
     /// metadata (no video grid), making the response much smaller than a full channel page.

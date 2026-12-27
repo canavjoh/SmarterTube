@@ -54,6 +54,7 @@ struct MacRootView: View {
         .sheet(isPresented: $model.showSignIn) {
             MacSignInSheet()
         }
+        .modifier(MacUnsubscribeDialog())
         .modifier(MacNowPlaying())
         .onAppear { model.installKeyMonitor() }
         .onChange(of: search.query) { _, _ in model.openLinkFromSearchField() }
@@ -103,6 +104,34 @@ struct MacRootView: View {
             s.sponsorBlockActions.map { "\($0.key.rawValue)=\($0.value.rawValue)" }.sorted().joined(),
             "\(s.seekBackSeconds)", "\(s.seekForwardSeconds)",
         ]
+    }
+}
+
+// MARK: - Unsubscribe confirmation
+
+private struct MacUnsubscribeDialog: ViewModifier {
+    @Environment(MacAppModel.self) private var model
+    @Environment(AuthService.self) private var auth
+
+    func body(content: Content) -> some View {
+        content
+            .confirmationDialog(
+                auth.isSignedIn
+                    ? "Unsubscribe from \(model.channelToRemove?.title ?? "")?"
+                    : "Unfollow \(model.channelToRemove?.title ?? "")?",
+                isPresented: Binding(
+                    get: { model.channelToRemove != nil }, set: { if !$0 { model.channelToRemove = nil } }),
+                presenting: model.channelToRemove
+            ) { channel in
+                Button(auth.isSignedIn ? "Unsubscribe" : "Unfollow", role: .destructive) {
+                    Task { await model.unsubscribe(from: channel) }
+                }
+            } message: { _ in
+                Text(
+                    auth.isSignedIn
+                        ? "This changes your YouTube account, so it applies everywhere you use YouTube."
+                        : "The channel is removed from your sidebar on this Mac.")
+            }
     }
 }
 
@@ -203,6 +232,13 @@ private struct MacSidebar: View {
                             MacAvatar(url: channel.thumbnailURL, size: 18)
                         }
                         .tag(MacAppModel.SidebarItem.channel(id: channel.id, title: channel.title))
+                        .contextMenu {
+                            Button("Open Channel") { model.show(.channel(id: channel.id, title: channel.title)) }
+                            Divider()
+                            Button(auth.isSignedIn ? "Unsubscribe…" : "Unfollow…", role: .destructive) {
+                                model.channelToRemove = channel
+                            }
+                        }
                     }
                 }
             }

@@ -1,9 +1,9 @@
 #if os(macOS)
 import Foundation
-import SmartTubeIOSCore
 import Testing
 
 @testable import SmartTubeIOS
+@testable import SmartTubeIOSCore
 
 @Suite("Mac app model")
 @MainActor
@@ -93,6 +93,13 @@ struct MacAppModelTests {
         #expect(StreamRange.total(in: nil) == nil)
         let url = try #require(URL(string: "https://example.com/videoplayback?itag=137&clen=42"))
         #expect(StreamRange.declaredSize(of: url) == 42)
+    }
+
+    @Test("Reads whether the account is subscribed from a channel page")
+    func subscriptionState() {
+        let page: [String: Any] = ["header": ["buttons": [["subscribeButtonRenderer": ["subscribed": true]]]]]
+        #expect(InnerTubeAPI.parseIsSubscribed(from: page) == true)
+        #expect(InnerTubeAPI.parseIsSubscribed(from: ["header": [:] as [String: Any]]) == nil)
     }
 
     @Test("Speeds read naturally")

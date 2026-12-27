@@ -232,7 +232,8 @@ struct MacChannelView: View {
     @Environment(SettingsStore.self) private var store
     @State private var channelVM: ChannelViewModel?
     @State private var showShorts = false
-    @State private var isFollowing = false
+    @Environment(AuthService.self) private var auth
+    @State private var isSubscribed = false
 
     var body: some View {
         Group {
@@ -248,7 +249,20 @@ struct MacChannelView: View {
         }
         .task(id: channelVM?.channel?.id) {
             guard let id = channelVM?.channel?.id else { return }
-            isFollowing = await LocalSubscriptionStore.shared.isFollowing(id)
+            // The sidebar list is quick but can miss channels that haven't posted lately, so also ask YouTube.
+            isSubscribed = isListed(id)
+            guard auth.isSignedIn, !model.isRemoved(id) else { return }
+            if let answer = try? await model.api.fetchIsSubscribed(channelId: id), !Task.isCancelled {
+                isSubscribed = answer || isListed(id)
+            }
+        }
+        .onChange(of: model.channels.map(\.id)) { old, new in
+            guard let id = channelVM?.channel?.id else { return }
+            if new.contains(id) || new.contains(channelID) {
+                isSubscribed = true
+            } else if old.contains(id) || old.contains(channelID) || model.isRemoved(id) || model.isRemoved(channelID) {
+                isSubscribed = false
+            }
         }
     }
 
@@ -288,10 +302,20 @@ struct MacChannelView: View {
                 .labelsHidden()
                 .fixedSize()
             }
-            Button(isFollowing ? "Following" : "Follow", systemImage: isFollowing ? "checkmark" : "plus") {
-                toggleFollow(channel)
+            if isSubscribed {
+                Button(auth.isSignedIn ? "Subscribed" : "Following", systemImage: "checkmark") {
+                    model.channelToRemove = channel
+                }
+                .help(auth.isSignedIn ? "Unsubscribe from this channel" : "Unfollow this channel")
+            } else {
+                Button(auth.isSignedIn ? "Subscribe" : "Follow", systemImage: "plus") {
+                    Task { if await model.subscribe(to: channel) { isSubscribed = true } }
+                }
+                .help(
+                    auth.isSignedIn
+                        ? "Subscribe with your YouTube account"
+                        : "Keep this channel in your sidebar on this Mac")
             }
-            .help("Following keeps a channel in your sidebar on this Mac. It doesn't change your YouTube account.")
             Menu("More", systemImage: "ellipsis") {
                 Toggle(
                     "Skip Sponsors on This Channel",
@@ -313,17 +337,8 @@ struct MacChannelView: View {
         .padding(.horizontal, 20)
     }
 
-    private func toggleFollow(_ channel: Channel) {
-        Task {
-            if isFollowing {
-                await LocalSubscriptionStore.shared.unfollow(channelId: channel.id)
-            } else {
-                await LocalSubscriptionStore.shared.follow(
-                    LocalChannel(id: channel.id, title: channel.title, thumbnailURL: channel.thumbnailURL))
-            }
-            isFollowing.toggle()
-            await model.refreshLibrary()
-        }
+    private func isListed(_ id: String) -> Bool {
+        model.channels.contains { $0.id == id || $0.id == channelID }
     }
 }
 

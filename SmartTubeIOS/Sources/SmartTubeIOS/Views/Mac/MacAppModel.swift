@@ -60,6 +60,10 @@ public final class MacAppModel {
     private(set) var playlists: [PlaylistInfo] = []
     private(set) var channels: [Channel] = []
     private(set) var queue: [Video] = []
+    /// The channel the person asked to unsubscribe from, until they confirm.
+    var channelToRemove: Channel?
+    /// YouTube's channel list can lag behind a change, so removed channels stay hidden this session.
+    private var removedChannelIDs: Set<String> = []
 
     // MARK: Playback state
 
@@ -160,7 +164,7 @@ public final class MacAppModel {
         let local = await LocalSubscriptionStore.shared.allChannels().map { $0.toChannel() }
         guard auth.accessToken != nil else {
             playlists = []
-            channels = local
+            channels = local.filter { !removedChannelIDs.contains($0.id) }
             return
         }
         async let remotePlaylists = try? api.fetchUserPlaylists()
@@ -168,8 +172,48 @@ public final class MacAppModel {
         playlists = await remotePlaylists ?? playlists
         let remote = await remoteChannels ?? []
         let remoteIDs = Set(remote.map(\.id))
-        channels = remote + local.filter { !remoteIDs.contains($0.id) }
+        channels = (remote + local.filter { !remoteIDs.contains($0.id) }).filter { !removedChannelIDs.contains($0.id) }
     }
+
+    // MARK: - Subscriptions
+
+    /// Subscribes on the YouTube account, or follows on this Mac when signed out.
+    func subscribe(to channel: Channel) async -> Bool {
+        do {
+            if auth.isSignedIn {
+                try await api.subscribe(channelId: channel.id)
+            } else {
+                await LocalSubscriptionStore.shared.follow(
+                    LocalChannel(id: channel.id, title: channel.title, thumbnailURL: channel.thumbnailURL))
+            }
+        } catch {
+            toast = "Couldn't subscribe: \(error.localizedDescription)"
+            return false
+        }
+        removedChannelIDs.remove(channel.id)
+        if !channels.contains(where: { $0.id == channel.id }) { channels.append(channel) }
+        toast = "\(auth.isSignedIn ? "Subscribed to" : "Following") \(channel.title)"
+        return true
+    }
+
+    /// Removes a channel from the YouTube account's subscriptions and from those followed on this Mac.
+    func unsubscribe(from channel: Channel) async {
+        do {
+            if auth.isSignedIn { try await api.unsubscribe(channelId: channel.id) }
+        } catch {
+            toast = "Couldn't unsubscribe: \(error.localizedDescription)"
+            return
+        }
+        await LocalSubscriptionStore.shared.unfollow(channelId: channel.id)
+        // The sidebar can list the same channel by its @handle instead of its ID.
+        let listed = channels.filter { $0.id == channel.id || $0.title == channel.title }.map(\.id)
+        removedChannelIDs.formUnion([channel.id] + listed)
+        channels.removeAll { removedChannelIDs.contains($0.id) }
+        toast = "\(auth.isSignedIn ? "Unsubscribed from" : "Unfollowed") \(channel.title)"
+        feeds[.subscriptions]?.loadContent(refresh: true, source: "macUnsubscribe")
+    }
+
+    func isRemoved(_ channelID: String) -> Bool { removedChannelIDs.contains(channelID) }
 
     // MARK: - Queue
 
